@@ -16,6 +16,10 @@ window.SITE={
    "badge": {
     "zh": "个人 · 硕士项目",
     "en": "Individual · MSc"
+   },
+   "state": {
+    "zh": "个人项目 · V1 经 6 人可用性测试；V2 尚未复测",
+    "en": "Individual · V1 tested with six people; V2 not re-tested"
    }
   },
   "orchard": {
@@ -33,6 +37,10 @@ window.SITE={
    "badge": {
     "zh": "团队项目 · 团队原型",
     "en": "Team project · team prototype"
+   },
+   "state": {
+    "zh": "我负责研究与行为理论 · 团队原型；概念反馈后的改动效果未测试",
+    "en": "My part: research and behavioural theory · team prototype; effect of the post-feedback change untested"
    }
   },
   "alibaba": {
@@ -50,6 +58,10 @@ window.SITE={
    "badge": {
     "zh": "阿里巴巴实习",
     "en": "Alibaba internship"
+   },
+   "state": {
+    "zh": "实习 · 离线分析；未上线，没有 A/B 测试",
+    "en": "Internship · offline analysis; not launched, no A/B test"
    }
   },
   "gram": {
@@ -67,6 +79,10 @@ window.SITE={
    "badge": {
     "zh": "团队项目 · 变革性游戏",
     "en": "Team project · Transformational Play"
+   },
+   "state": {
+    "zh": "我负责三项机制 · 团队桌游；终版尚未评估",
+    "en": "My part: three mechanics · team game; final version not yet evaluated"
    }
   },
   "ucl": {
@@ -84,6 +100,10 @@ window.SITE={
    "badge": {
     "zh": "补充研究 · UCL",
     "en": "Supplementary · UCL"
+   },
+   "state": {
+    "zh": "个人研究 · 19 人纳入分析；统计检验不显著",
+    "en": "Individual study · 19 analysed; tests not significant"
    }
   }
  },
@@ -123,6 +143,23 @@ window.SITE={
   "pm": [
    "alibaba",
    "calm"
+  ]
+ },
+ "featured": {
+  "all": [
+   "calm",
+   "orchard",
+   "alibaba"
+  ],
+  "pm": [
+   "alibaba",
+   "calm",
+   "orchard"
+  ],
+  "games": [
+   "gram",
+   "calm",
+   "ucl"
   ]
  }
 };

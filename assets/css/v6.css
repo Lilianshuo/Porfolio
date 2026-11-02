@@ -1,0 +1,80 @@
+/* ===== v6: layout ideas borrowed from a reference wireframe (orbit of cards, curved wall, staggered strip,
+   scattered images, card grid, closing line), kept on the light paper palette. Project colours follow SOP v0.9:
+   Calm blue, Orchard purple; UCL uses the university's brand purples (user's choice, v7). Layered after v5.css. ===== */
+
+/* ---------- project colours ---------- */
+body[data-theme="calm"],.sp[data-id="calm"],[data-theme="calm"],.pc-calm{--theme:#2D63A6;--theme-ink:#1D4A85;--theme-soft:#E3EDF9;--c:#2D63A6;--cs:#E3EDF9}
+body[data-theme="orchard"],.sp[data-id="orchard"],[data-theme="orchard"],.pc-orchard{--theme:#7451A6;--theme-ink:#57388A;--theme-soft:#EEE6F8;--c:#7451A6;--cs:#EEE6F8;--theme-peach:#E58B7B}
+body[data-theme="ucl"],.sp[data-id="ucl"],[data-theme="ucl"]{--theme:#9A3BFF;--theme-ink:#361A54;--theme-soft:#F1E8FF} /* UCL brand purples */
+body[data-theme="alibaba"],.sp[data-id="alibaba"],[data-theme="alibaba"]{--theme:#B4561A;--theme-ink:#8A3F0E;--theme-soft:#FBEADA}
+body[data-theme="gram"],.sp[data-id="gram"],[data-theme="gram"]{--theme:#C2415C;--theme-ink:#9A2C45;--theme-soft:#FBE6EA}
+
+:root{--r6:22px;--sh6:0 18px 36px -22px rgba(29,27,25,.55);--sh6h:0 28px 50px -24px rgba(29,27,25,.6)}
+
+/* ---------- shared: cards on an arc ---------- */
+.arc{position:relative;--st:21deg;--card6:clamp(74px,8.4vw,122px);--rx:clamp(150px,34vw,500px);--ry:calc(var(--rx)*.62);
+  height:calc(var(--card6)*1.3 + var(--ry)*(1 - cos(calc(var(--st)*2))));pointer-events:none}
+.oc{position:absolute;left:50%;top:0;width:var(--card6);height:var(--card6);margin-left:calc(var(--card6)/-2);pointer-events:auto;
+  --a:calc(var(--st)*var(--k,0));
+  transform:translate(calc(var(--rx)*sin(var(--a))),calc(var(--ry)*(1 - cos(var(--a))) + var(--card6)*.12)) rotate(calc(var(--a)*.85));
+  border-radius:24%;text-decoration:none;color:inherit;z-index:calc(5 - var(--d,0))}
+.arc.arc-b .oc{top:auto;bottom:0;transform:translate(calc(var(--rx)*sin(var(--a))),calc(var(--ry)*(cos(var(--a)) - 1) - var(--card6)*.12)) rotate(calc(var(--a)*-.85))}
+.oc-in{display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden;background:var(--card);border:4px solid var(--card);box-shadow:var(--sh6);position:relative;
+  transition:scale .45s var(--e-out),box-shadow .45s var(--e-out)}
+.oc-in img{width:100%;height:100%;object-fit:cover;display:block;border-radius:calc(24% - 4px)}
+.oc-l{position:absolute;left:50%;bottom:6px;translate:-50% 4px;white-space:nowrap;font:700 .66rem/1 var(--sans);letter-spacing:.02em;background:var(--ink);color:var(--paper);padding:.32rem .5rem;border-radius:999px;opacity:0;transition:opacity .25s,translate .35s var(--e-out);pointer-events:none;max-width:calc(100% + 3.5rem);overflow:hidden;text-overflow:ellipsis}
+a.oc:hover,a.oc:focus-visible{z-index:9}
+a.oc:hover .oc-in,a.oc:focus-visible .oc-in{scale:1.12;box-shadow:var(--sh6h)}
+a.oc:hover .oc-l,a.oc:focus-visible .oc-l{opacity:1;translate:-50% 0}
+a.oc:focus-visible{outline:none}
+a.oc:focus-visible .oc-in{outline:3px solid var(--ink);outline-offset:3px}
+@supports not (width:calc(1px*sin(1deg))){ /* very old browsers: a plain row */
+  .arc{display:flex;justify-content:center;gap:.8rem;height:auto;padding:.6rem 0}
+  .oc,.arc.arc-b .oc{position:relative;left:auto;top:auto;bottom:auto;margin:0;transform:none}
+}
+
+/* home-page blocks of v6 were replaced by v7.css (SOP v1.0) */
+
+/* ---------- case pages: arc of the case's own images, rounder parts ---------- */
+.p-hero .wrap{position:relative}
+.pfan{display:none}
+@media(min-width:1000px){
+  .pfan{display:block;position:absolute;right:-1rem;top:-.4rem;width:min(42%,470px);z-index:0}
+  .pfan .arc{--card6:clamp(96px,9vw,126px);--rx:250px;--ry:170px;--st:25deg}
+  .p-hero:has(.pfan) h1,.p-hero:has(.pfan) .positioning,.p-hero:has(.pfan) .eyebrow,.p-hero:has(.pfan) .proto-cta{max-width:min(38rem,56%)}
+  .p-hero .summary{position:relative;z-index:1}
+}
+.summary{border-radius:var(--r6)}
+.callout{border-radius:0 16px 16px 0}
+.p-hero .btn,.layers+.btn,.deep-ctl .btn{border-radius:999px}
+.fig img,.hot-fig img{border-radius:14px}
+
+/* ---------- case pages: other projects, staggered ---------- */
+.next6{border-top:1px solid var(--rule);background:var(--paper2);padding:clamp(2.4rem,6vw,4rem) 0 clamp(3rem,7vw,5rem)}
+.next6 h2{font:800 clamp(1.8rem,4vw,2.8rem)/1.1 var(--display);margin:0 0 1.4rem}
+.nx-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.8rem;align-items:start}
+.nx{display:flex;flex-direction:column;border-radius:var(--r6);overflow:hidden;background:var(--card);border:1px solid var(--rule);text-decoration:none;color:var(--ink);box-shadow:0 1px 0 var(--rule);transition:translate .45s var(--e-out),box-shadow .45s var(--e-out),border-color .3s}
+.nx:nth-child(even){margin-top:2.2rem}
+.nx:nth-child(3n){margin-top:1rem}
+.nx-img{display:block;aspect-ratio:3/2;overflow:hidden;background:var(--theme-soft,var(--paper2))}
+.nx-img img{width:100%;height:100%;object-fit:cover;display:block}
+.nx-b{display:grid;gap:.3rem;padding:.8rem .9rem 1rem;border-top:4px solid var(--theme,var(--ink))}
+.nx-badge{font:700 .72rem/1.2 var(--sans);color:var(--theme-ink,var(--muted))}
+.nx-name{font:800 1.02rem/1.25 var(--display)}
+.nx:hover,.nx:focus-visible{translate:0 -6px;box-shadow:var(--sh6h);border-color:var(--theme,var(--ink))}
+@media(max-width:620px){.nx:nth-child(n){margin-top:0}}
+
+/* ---------- motion ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .oc-in{animation:oc-in .9s var(--e-out) backwards calc(.12s + var(--d,0)*.09s),oc-float 5.5s ease-in-out calc(1.2s + var(--d,0)*.6s) infinite alternate}
+  .arc.arc-b .oc-in{animation-delay:calc(.3s + var(--d,0)*.09s),calc(1.5s + var(--d,0)*.6s)}
+}
+@keyframes oc-in{from{opacity:0;scale:.55}}
+@keyframes oc-float{from{translate:0 0}to{translate:0 -7px}}
+
+
+/* ---------- print: flatten everything ---------- */
+@media print{
+  .pfan{display:none}
+  .nx:nth-child(n){margin-top:0}
+}
