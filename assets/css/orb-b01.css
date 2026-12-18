@@ -1,6 +1,7 @@
 /* ===== Visual trial branch v7-orbit-b0.1 ("Project Orbit"). Home page only: loaded by build_home.py, scoped to
    body[data-orb="b01"]. Midnight hero + cool grey-white method section; everything else stays v7.
-   Remove this file and the data-orb attribute to roll back. ===== */
+   Remove this file and the data-orb attribute to roll back.
+   A v3 (2026-12-17): the orbit rules are gone (the vinyl shelf replaced the orbit; see vinyl.css). ===== */
 body[data-orb="b01"]{
   --orb-bg:#0B1020; --orb-text:#F3F6FF; --orb-aux:#B8C4DA; --orb-card:#151D32; --orb-line:#2A3756;
   --orb-accent:#67E8F9; --orb-deco:#33415F; --orb-ring:#5A6C92;
@@ -12,7 +13,6 @@ body[data-orb="b01"] [data-theme="orchard"]{--orb-tc:#C3A7EE}
 body[data-orb="b01"] [data-theme="alibaba"]{--orb-tc:#F2A66E}
 body[data-orb="b01"] [data-theme="gram"]{--orb-tc:#F497AC}
 body[data-orb="b01"] [data-theme="ucl"]{--orb-tc:#C9A2FF}
-@property --orb-off{syntax:"<angle>";inherits:true;initial-value:0deg}
 
 /* ---------- header on the home page sits on the midnight hero ---------- */
 body[data-orb="b01"] header.top{background:color-mix(in srgb,var(--orb-bg) 92%,transparent);border-bottom-color:#1E2942}
@@ -53,53 +53,6 @@ body[data-orb="b01"] .h7-hero .tracks .trk[aria-pressed="true"]{color:var(--orb-
 body[data-orb="b01"] .h7-hero .tracks .trk-ind{background:var(--orb-text)}
 body[data-orb="b01"] .h7-hero :is(a,button):focus-visible{outline:3px solid var(--orb-accent);outline-offset:3px}
 
-/* ---------- orbit: one functional track + two thin decorative tracks ---------- */
-body[data-orb="b01"] .h7-orbit{height:calc(var(--R)*2 + var(--node)*.95 + 30px)}
-body[data-orb="b01"] .h7-orbit::before{border:1.5px solid var(--orb-ring);top:calc(50% - 15px)}
-/* the arc of the functional track at the focus position lights up and follows the ±12° pointer offset */
-body[data-orb="b01"] .h7-orbit::after{content:"";position:absolute;left:50%;top:calc(50% - 15px);width:calc(var(--R)*2);height:calc(var(--R)*2);margin:calc(var(--R)*-1) 0 0 calc(var(--R)*-1);border-radius:50%;padding:2px;box-sizing:border-box;pointer-events:none;z-index:1;
-  background:conic-gradient(from calc(-28deg + var(--orb-off)),var(--orb-accent) 0deg 56deg,transparent 56deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:--orb-off .38s var(--e-out)}
-.orb-b01-deco{position:absolute;left:50%;top:calc(50% - 15px);width:calc(var(--R)*2.5);height:calc(var(--R)*2.5);transform:translate(-50%,-50%);pointer-events:none;z-index:0;overflow:visible}
-.orb-b01-deco ellipse{fill:none;vector-effect:non-scaling-stroke}
-body[data-orb="b01"] .h7-node,body[data-orb="b01"] .h7-panels{top:calc(50% - 15px)}
-body[data-orb="b01"] .h7-ni{border:3px solid #26324D;background:var(--orb-card);box-shadow:0 18px 34px -18px rgba(0,0,0,.75)}
-body[data-orb="b01"] .h7-node:not([aria-pressed="true"]) .h7-ni img{filter:saturate(.85) brightness(.9)}
-body[data-orb="b01"] .h7-nl{background:var(--orb-card);border:1.5px solid var(--orb-tc,var(--orb-ring));color:var(--orb-text)}
-body[data-orb="b01"] .h7-node:hover .h7-ni{box-shadow:0 0 0 2px var(--orb-tc,var(--orb-ring)),0 22px 36px -18px rgba(0,0,0,.8)}
-/* selected: cyan frame, larger, inverted label (not colour alone) */
-body[data-orb="b01"] .h7-node[aria-pressed="true"] .h7-ni{border-color:var(--orb-accent);scale:1.08;box-shadow:0 0 0 4px rgba(103,232,249,.18),0 22px 40px -18px rgba(0,0,0,.8)}
-body[data-orb="b01"] .h7-node[aria-pressed="true"] .h7-nl{background:var(--orb-accent);border-color:var(--orb-accent);color:var(--orb-bg)}
-body[data-orb="b01"] .h7-node:focus-visible .h7-ni{outline:3px solid var(--orb-text);outline-offset:4px}
-/* centre: real image, project name and question */
-body[data-orb="b01"] .h7-panel{background:var(--orb-card);border:1px solid var(--orb-line);box-shadow:0 30px 60px -28px rgba(0,0,0,.85),0 0 0 1px rgba(103,232,249,.06)}
-body[data-orb="b01"] .h7-pimg{background:#0F1628}
-body[data-orb="b01"] .h7-pb{border-top:3px solid var(--orb-tc,var(--orb-ring))}
-body[data-orb="b01"] .h7-badge{color:var(--orb-tc,var(--orb-aux))}
-.orb-b01-pt{margin:0;font:800 1.06rem/1.25 var(--display);color:var(--orb-text)}
-body[data-orb="b01"] .h7-pq{font:600 .9rem/1.45 var(--sans);color:#DCE3F1}
-body[data-orb="b01"] .h7-ps{color:var(--orb-aux)}
-body[data-orb="b01"] .h7-go{color:var(--orb-accent)}
-/* v8: role/status and the case link are back inside the centre card (SOP v1.1 §3.1; B0.2 §4) */
-body[data-orb="b01"] .h7-ctl button{border-color:#8A9AB8;background:var(--orb-card);color:var(--orb-text)}
-body[data-orb="b01"] .h7-ctl button:hover{background:var(--orb-accent);border-color:var(--orb-accent);color:var(--orb-bg)}
-
-/* no JavaScript: three complete cards on the dark hero */
-html:not(.js) body[data-orb="b01"] .h7-orbit{height:auto}
-html:not(.js) body[data-orb="b01"] .h7-orbit::after,html:not(.js) .orb-b01-deco{display:none}
-
-/* phones: one large card with its status and link, a short arc of the other projects, buttons and swipe */
-@media(max-width:760px){
-  body[data-orb="b01"] .h7-orbit{height:auto}
-  body[data-orb="b01"] .h7-orbit::after,.orb-b01-deco{display:none}
-  body[data-orb="b01"] .h7-node,body[data-orb="b01"] .h7-panels{top:auto}
-  body[data-orb="b01"] .h7-ring::before{border-top-color:var(--orb-ring)}
-  body[data-orb="b01"] .h7-hero::after{height:40px}
-  body[data-orb="b01"] .h7-hgrid{padding-bottom:calc(1.6rem + 36px)}
-}
-@media(prefers-reduced-motion:reduce){body[data-orb="b01"] .h7-orbit::after{transition:none}}
-body[data-orb="b01"] .h7-orbit[data-init] .h7-node,body[data-orb="b01"] .h7-orbit[data-init]::after{transition:none!important}
-
 /* ---------- method section: cool grey-white, numbered nodes on one connecting line ---------- */
 body[data-orb="b01"] .h7-how{background:var(--orb-light);color:var(--orb-ink);border-top:0}
 body[data-orb="b01"] .h7-how .sec-head h2{color:var(--orb-ink)}
@@ -117,4 +70,4 @@ body[data-orb="b01"] .h7-ev a{color:#24406F}
 /* v7 bug fixed here: the connector arrows were still shown on phones (the display:grid rule outranked the hide rule) */
 @media(max-width:560px){body[data-orb="b01"] .h7-step:not(:last-child)::after{display:none}}
 
-@media print{body[data-orb="b01"] .h7-hero{background:#fff;color:#000}body[data-orb="b01"] .h7-hero::before,body[data-orb="b01"] .h7-hero::after,.orb-b01-deco,.orb-b01-info{display:none}}
+@media print{body[data-orb="b01"] .h7-hero{background:#fff;color:#000}body[data-orb="b01"] .h7-hero::before,body[data-orb="b01"] .h7-hero::after{display:none}}

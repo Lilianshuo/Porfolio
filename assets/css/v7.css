@@ -24,23 +24,8 @@ html[lang="en"] .h7-lead{font-size:clamp(1.2rem,1.9vw,1.6rem);max-width:26em}
 .h7-cta .btn .arr{display:inline-block;transition:transform var(--t-med) var(--e-out)}
 .h7-cta .btn:hover .arr{transform:translateX(4px)}
 
-/* ---------- orbit ---------- */
-.h7-orbit{--R:290px;--node:150px;--panel:280px;position:relative;width:calc(var(--R)*2 + var(--node));height:calc(var(--R)*2 + var(--node)*.95);touch-action:pan-y}
-.h7-orbit::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--R)*2);height:calc(var(--R)*2);margin:calc(var(--R)*-1) 0 0 calc(var(--R)*-1);border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--rule) 80%,var(--ink) 20%);pointer-events:none}
-.h7-node{--a:-90deg;position:absolute;left:50%;top:50%;width:var(--node);margin:calc(var(--node)*-.46) 0 0 calc(var(--node)/-2);padding:0;border:0;background:none;cursor:pointer;color:var(--ink);font:inherit;
-  transform:translate(calc(cos(var(--a))*var(--R)),calc(sin(var(--a))*var(--R)));transition:--a .38s var(--e-out);z-index:2}
-.h7-ni{display:block;aspect-ratio:3/2;border-radius:16px;overflow:hidden;border:4px solid var(--card);background:var(--card);box-shadow:0 16px 30px -20px rgba(29,27,25,.6);transition:scale .35s var(--e-out),box-shadow .35s,border-color .3s}
-.h7-ni img{width:100%;height:100%;object-fit:cover;display:block}
-.h7-nl{display:inline-block;margin-top:.45rem;font:700 .8rem/1.2 var(--sans);padding:.32rem .65rem;border-radius:999px;background:var(--card);border:1.5px solid var(--theme,var(--ink));color:var(--theme-ink,var(--ink))}
-.h7-node:hover .h7-ni{scale:1.05;box-shadow:0 22px 36px -20px rgba(29,27,25,.65)}
-.h7-node[aria-pressed="true"] .h7-ni{border-color:var(--theme);scale:1.06}
-.h7-node[aria-pressed="true"] .h7-nl{background:var(--theme-ink);border-color:var(--theme-ink);color:#fff}
-.h7-node:focus-visible{outline:none}
-.h7-node:focus-visible .h7-ni{outline:3px solid var(--ink);outline-offset:3px}
-.h7-panels{position:absolute;left:50%;top:50%;width:var(--panel);transform:translate(-50%,-50%);z-index:3}
+/* ---------- project panels (A v3: shown under the vinyl shelf; the orbit is gone) ---------- */
 .h7-panel{background:var(--card);border:1px solid var(--rule);border-radius:20px;overflow:hidden;box-shadow:0 26px 50px -30px rgba(29,27,25,.55)}
-.h7-pimg{margin:0;aspect-ratio:3/2;background:var(--theme-soft,var(--paper2))}
-.h7-pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .h7-pb{display:grid;gap:.3rem;padding:.75rem .95rem .9rem;border-top:4px solid var(--theme,var(--ink))}
 .h7-badge{font:700 .72rem/1.2 var(--sans);letter-spacing:.03em;color:var(--theme-ink,var(--muted))}
 .h7-pq{font:800 1rem/1.35 var(--display);margin:0}
@@ -48,47 +33,26 @@ html[lang="en"] .h7-lead{font-size:clamp(1.2rem,1.9vw,1.6rem);max-width:26em}
 .h7-ps{margin:0;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .h7-go{font:700 .88rem var(--sans);color:var(--theme-ink,var(--accent-ink));text-decoration:none;display:inline-flex;gap:.35rem;align-items:center}
 .h7-go:hover{text-decoration:underline}
-.h7-ctl{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:.5rem;z-index:4}
-.h7-ctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:700 1.05rem/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
-.h7-ctl button:hover{background:var(--ink);color:var(--paper)}
 html.js .h7-panel{display:none}
 html.js .h7-panel.is-on{display:block}
 @media(prefers-reduced-motion:no-preference){html.js .h7-panel.is-on{animation:h7-in .35s var(--e-out)}}
 @keyframes h7-in{from{opacity:0;translate:0 8px}}
-/* entry order: nodes, panels and modules follow SOP v1.0 §4 */
-html[data-track="pm"] :is(.h7-feat,.h7-node)[data-id="alibaba"]{order:1}
-html[data-track="pm"] :is(.h7-feat,.h7-node)[data-id="calm"]{order:2}
-html[data-track="pm"] :is(.h7-feat,.h7-node)[data-id="orchard"]{order:3}
-html[data-track="games"] :is(.h7-feat,.h7-node)[data-id="gram"]{order:1}
-html[data-track="games"] :is(.h7-feat,.h7-node)[data-id="calm"]{order:2}
-html[data-track="games"] :is(.h7-feat,.h7-node)[data-id="ucl"]{order:3}
+/* entry order of featured cards per view */
+html[data-track="pm"] .h7-feat[data-id="alibaba"]{order:1}
+html[data-track="pm"] .h7-feat[data-id="calm"]{order:2}
+html[data-track="pm"] .h7-feat[data-id="orchard"]{order:3}
+html[data-track="games"] .h7-feat[data-id="gram"]{order:1}
+html[data-track="games"] .h7-feat[data-id="calm"]{order:2}
+html[data-track="games"] .h7-feat[data-id="ucl"]{order:3}
 
-/* without JavaScript: three static project cards, every link works */
-html:not(.js) .h7-orbit{width:auto;height:auto}
-html:not(.js) .h7-orbit::before,html:not(.js) .h7-ring,html:not(.js) .h7-ctl{display:none}
-html:not(.js) .h7-panels{position:static;transform:none;width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:.9rem}
 
-@media(max-width:1180px) and (min-width:961px){.h7-orbit{--R:225px;--node:120px;--panel:220px}.h7-pq{font-size:.92rem}}
 @media(max-width:960px){
   .h7-hgrid{grid-template-columns:minmax(0,1fr);min-height:0}
-  .h7-orbit{margin-inline:auto}
 }
-@media(max-width:860px) and (min-width:761px){.h7-orbit{--R:250px;--node:130px;--panel:250px}}
-@media(min-width:761px){.h7-nl{white-space:nowrap}}
-/* phones: one large active card, a short arc of the other projects, buttons and swipe — the full ring is not shrunk */
+/* phones */
 @media(max-width:760px){
-  .h7-orbit{width:100%;height:auto;display:flex;flex-direction:column;align-items:stretch}
-  .h7-orbit::before{display:none}
-  .h7-ring{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:.7rem;padding:1.4rem 0 .9rem}
-  .h7-ring::before{content:"";position:absolute;left:-12%;right:-12%;top:.5rem;height:180px;border-top:1.5px dashed color-mix(in srgb,var(--rule) 80%,var(--ink) 20%);border-radius:50%;pointer-events:none}
-  .h7-node{position:relative;left:auto;top:auto;margin:0;transform:none;width:30%;max-width:120px;transition:none}
-  .h7-node:not([aria-pressed="true"]){translate:0 .9rem}
-  .h7-nl{font-size:.72rem;padding:.25rem .5rem}
-  .h7-panels{position:relative;left:auto;top:auto;transform:none;width:100%}
-  .h7-ctl{position:static;transform:none;justify-content:center;margin-top:.9rem}
   .h7-pq{font-size:1.08rem}
   .h7-ps{font-size:.86rem}
-  html:not(.js) .h7-panels{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ---------- how I make judgements ---------- */
@@ -220,5 +184,4 @@ html:not(.js) .h7-panels{position:static;transform:none;width:auto;display:grid;
 .h7-close .cta-row{justify-content:center}
 .h7-close .btn{border-radius:999px}
 
-@media(prefers-reduced-motion:reduce){.h7-node{transition:none}.h7-ni{transition:none}}
-@media print{.h7-ring,.h7-ctl,.h7-orbit::before{display:none}.h7-orbit{width:auto;height:auto}.h7-panels{position:static;transform:none;width:auto}html.js .h7-panel{display:block}.h7-feat{break-inside:avoid}}
+@media print{html.js .h7-panel{display:block}.h7-feat{break-inside:avoid}}

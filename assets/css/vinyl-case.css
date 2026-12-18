@@ -1,0 +1,28 @@
+/* ===== A v3 (2026-12-17): case pages take their project's colours, and pick up the cover the home page flew in.
+   Light page colour + dark heading colour per project (the four main projects from the A v3 brief; Alibaba and the MMORPG
+   survey keep their own theme: theme-soft as the page, theme-ink for headings). Body text stays --ink.
+   For the four main projects the heading colour is also the main action colour (eyebrows, links, buttons: --theme-ink);
+   chart and data colours (--theme) are left as they were. ===== */
+body[data-theme="calm"]{--paper:#DCEAF5;--case-h:#233E59;--theme-ink:#233E59}
+body[data-theme="wozai"]{--paper:#E9E2F4;--case-h:#51416E;--theme-ink:#51416E}
+body[data-theme="orchard"]{--paper:#F4DFE3;--case-h:#873C50;--theme-ink:#873C50}
+body[data-theme="gram"]{--paper:#FFE8D3;--case-h:#732F14;--theme-ink:#732F14}
+body[data-theme="alibaba"]{--paper:#FBEADA;--case-h:#8A3F0E}
+body[data-theme="ucl"]{--paper:#F1E8FF;--case-h:#361A54}
+body[data-theme]{--paper2:color-mix(in srgb,var(--case-h) 7%,var(--paper));--card:color-mix(in srgb,#fff 66%,var(--paper));--rule:color-mix(in srgb,var(--case-h) 22%,var(--paper));--muted:#4F4A43}
+/* headings, wherever the case writes them: h1–h6, role=heading, folded-section titles, findings, conclusions and the
+   section questions, with their bilingual inner spans and section numbers. Not body text, data, charts, tables, nav or buttons. */
+body[data-theme] main :is(h1,h2,h3,h4,h5,h6,[role="heading"],summary,.jx-insight,.wz-q,.wz-take):not(table *,svg *,.chart *,figure *,a *,button *){color:var(--case-h)}
+body[data-theme] main :is(h1,h2,h3,h4,h5,h6,[role="heading"],summary,.jx-insight,.wz-q,.wz-take):not(table *,svg *,.chart *,figure *) :is(span[lang],.n,.lay,.lay span[lang]){color:inherit}
+body[data-theme] main summary .lay{border-color:currentColor}
+body[data-theme] .p-hero{background:var(--paper)}
+
+/* arriving from the home shelf: the full-screen cover is already on the first frame, then melts into the page as the
+   header, title, introduction and first image rise into place. Set by the inline script in <head> (one-time flag). */
+html.vy-enter body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;background:var(--paper) var(--vy-card) center/contain no-repeat;
+  animation:vy-melt .62s cubic-bezier(.4,0,.2,1) .04s both}
+html.vy-enter :is(header.top,main){animation:vy-rise .62s cubic-bezier(.2,.7,.2,1) .1s both}
+@keyframes vy-melt{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes vy-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.vy-enter body::after{display:none}html.vy-enter :is(header.top,main){animation:none}}
+@media print{body[data-theme]{--paper:#fff}html.vy-enter body::after{display:none}}

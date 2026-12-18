@@ -11,8 +11,10 @@ Fonts used by the site
 2. Inter (variable, Latin subset) — inter-latin-wght-normal.woff2
    Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter). Licence: OFL-Inter.txt.
    Used for body text and interface text (Latin letters, digits and punctuation).
-3. Noto Sans CJK SC, three weights (Regular, Bold, Black) — noto-sans-sc-regular/bold/black.woff2
+3. Noto Sans SC, three weights (Regular, Bold, Black) — noto-sans-sc-regular/bold/black.woff2
    Copyright 2014-2021 Adobe (http://www.adobe.com/). Noto is a trademark of Google Inc. Licence: OFL-NotoCJK.txt.
+   Since December 2026 the three files are rebuilt from the static Noto Sans SC 2.004 instances in the
+   @fontsource/noto-sans-sc 5.3.2 package (same family and version), so they also cover the WoZai case study text.
    Used for Chinese text and for symbols that the Latin fonts lack.
 
 Modified versions and names

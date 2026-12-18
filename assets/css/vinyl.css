@@ -1,0 +1,178 @@
+/* ===== A v3 (2026-12-17): home vinyl shelf, page theme on hover, cover transition into the case.
+   Home only (body[data-vy]). The orbit is gone; orb-b01.css keeps the midnight header/hero and the method section,
+   and every colour it uses now follows the --vy-* theme variables below, so the whole page changes together.
+   Geometry (positions, sizes) is computed in vinyl.js; without JS the shelf is a plain row of project links. ===== */
+
+/* theme variables: vinyl.js writes them on html every frame while the theme changes (v3.1: the browser no longer interpolates them,
+   so text never passes through the background's own grey); the registered initial values are the midnight theme before JS runs */
+@property --vy-bg{syntax:"<color>";inherits:true;initial-value:#0B1020}
+@property --vy-ink{syntax:"<color>";inherits:true;initial-value:#F3F6FF}
+@property --vy-aux{syntax:"<color>";inherits:true;initial-value:#B8C4DA}
+@property --vy-line{syntax:"<color>";inherits:true;initial-value:#25314D}
+@property --vy-card{syntax:"<color>";inherits:true;initial-value:#151D32}
+@property --vy-acc{syntax:"<color>";inherits:true;initial-value:#A9D4FF}
+@property --vy-cta{syntax:"<color>";inherits:true;initial-value:#A9D4FF}
+@property --vy-cta-ink{syntax:"<color>";inherits:true;initial-value:#0B1020}
+@property --vy-glow{syntax:"<number>";inherits:true;initial-value:1}
+html{--vy-t:.5s;--vy-e:cubic-bezier(.45,.05,.3,1);--vy-pbg:transparent}
+/* buttons, links and labels on the header and hero take their colours straight from the theme; their own colour transitions
+   would lag behind it and pass through low contrast, so only movement is animated there */
+body[data-vy] :is(header.top,.h7-hero) :is(a,button,.btn,.trk,.vy-nm,.tracks-l,.txtlink){transition-property:transform,translate,opacity,width,box-shadow!important}
+
+/* the midnight palette of orb-b01 now reads the theme variables */
+body[data-vy]{--orb-bg:var(--vy-bg);--orb-text:var(--vy-ink);--orb-aux:var(--vy-aux);--orb-card:var(--vy-card);--orb-line:var(--vy-line);--orb-accent:var(--vy-acc)}
+body[data-vy] header.top{border-bottom-color:var(--vy-line)}
+body[data-vy] header.top .btn{border-color:color-mix(in srgb,var(--vy-aux) 70%,transparent)}
+body[data-vy] header.top .btn.solid,body[data-vy] header.top .btn:hover{background:var(--vy-ink);border-color:var(--vy-ink);color:var(--vy-bg)}
+body[data-vy] header.top :is(a,button):focus-visible{outline-color:var(--vy-acc)}
+/* project colours under the pointer: the page itself (body, sections, footer) changes too, not just a glow around the shelf */
+html[data-vy-on] body[data-vy],html[data-vy-on] body[data-vy] :is(main>.block:not(.h7-hero),footer.site){background-color:var(--vy-pbg)}
+body[data-vy],body[data-vy] :is(main>.block,footer.site){transition:background-color var(--vy-t) var(--vy-e)}
+
+/* ---------- hero ---------- */
+body[data-vy] .h7-hero{background:var(--vy-bg);overflow:visible}
+body[data-vy] .h7-hero::before{inset:0;opacity:calc(var(--vy-glow)*.9);background:radial-gradient(46rem 32rem at 70% 46%,rgba(126,152,214,.16),rgba(126,152,214,0) 70%)}
+body[data-vy] .h7-hero::after{display:none}
+body[data-vy] .h7-hgrid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:1fr auto;align-items:center;column-gap:clamp(1.5rem,4vw,4rem);row-gap:0;
+  min-height:calc(100svh - var(--hh));padding-top:clamp(.6rem,1.6vw,1.2rem);padding-bottom:0}
+body[data-vy] .h8-claim{font-size:clamp(2.75rem,4.9vw,4.4rem)}
+html[lang="en"] body[data-vy] .h8-claim{font-size:clamp(2.4rem,3.9vw,3.5rem)}
+body[data-vy] :is(.h8-bg,.h8-sub){color:var(--vy-aux)}
+body[data-vy] .h7-cta .btn{border-color:color-mix(in srgb,var(--vy-aux) 75%,transparent);color:var(--vy-ink);background:transparent}
+body[data-vy] .h7-cta .btn.solid{background:var(--vy-cta);border-color:var(--vy-cta);color:var(--vy-cta-ink)}
+body[data-vy] .h7-cta .btn:hover{background:var(--vy-ink);border-color:var(--vy-ink);color:var(--vy-bg)}
+body[data-vy] .h7-cta .txtlink{color:var(--vy-aux)}
+body[data-vy] .h7-cta .txtlink:hover{color:var(--vy-ink)}
+body[data-vy] .h7-hero :is(a,button):focus-visible{outline:3px solid var(--vy-acc);outline-offset:3px}
+/* viewing as: the bottom row of the hero, plain words with an underline under the current one */
+.vy-foot{grid-column:1/-1;align-self:end;margin-top:clamp(1rem,2vw,1.6rem);border-top:1px solid var(--vy-line);padding:.85rem 0 1rem}
+body[data-vy] .vy-foot .h7-trk{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.6rem;margin:0}
+body[data-vy] .vy-foot .tracks-l{display:inline-block;margin:0;color:var(--vy-aux);font:500 .95rem/1 var(--sans);letter-spacing:0;text-transform:none}
+body[data-vy] .vy-foot .tracks{background:none;border:0;padding:0;gap:1.6rem;border-radius:0}
+body[data-vy] .vy-foot .tracks .trk{padding:.55rem 0;border-radius:0;color:var(--vy-aux);font:500 .95rem/1 var(--sans);background:none}
+body[data-vy] .vy-foot .tracks .trk[aria-pressed="true"]{color:var(--vy-ink);font-weight:700;background:none}
+body[data-vy] .vy-foot .tracks .trk:hover{color:var(--vy-ink)}
+body[data-vy] .vy-foot .tracks .trk-ind{top:auto!important;bottom:0;height:2px!important;border-radius:2px;background:var(--vy-ink)}
+
+/* ---------- shelf ---------- */
+.vy{position:relative;min-width:0;color:var(--vy-ink)}
+.vy-kick{margin:0 0 .4rem;font:700 .8rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--vy-aux)}
+:lang(zh-CN) .vy-kick{letter-spacing:.12em}
+.vy-cnt::before{content:" / "}
+.vy-cnt:empty{display:none}
+.vy-stage{position:relative}
+.vy-shelf{list-style:none;margin:0;padding:0}
+.vy-sl{display:block;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.vy-cv{display:block;position:relative;overflow:hidden;border-radius:4px;background:var(--vy-p-bg)}
+.vy-cv img{display:block;width:100%;height:100%;object-fit:cover}
+.vy-cd,.vy-dw,.vy-fans{display:none}
+.vy-nm{display:block;margin-top:.7rem;text-align:center;font:600 .98rem/1.25 var(--sans);color:var(--vy-aux)}
+.vy-info{text-align:center}
+.vy-hint{margin:0;color:var(--vy-aux);font-size:1rem}
+.vy-h-touch{display:none}
+@media (hover:none),(pointer:coarse){.vy-h-hover{display:none}.vy-h-touch{display:inline}}
+
+/* without JS: a row of sleeves (each a link) and the project panels below */
+html:not(.vy-js) .vy-shelf{display:flex;gap:1rem;flex-wrap:wrap}
+html:not(.vy-js) .vy-it{flex:1 1 120px;max-width:180px}
+html:not(.vy-js) .vy-cv{aspect-ratio:1}
+html:not(.vy-js) .vy-hint{display:none}
+html:not(.vy-js) .vy-info{text-align:left;display:grid;gap:1rem;margin-top:1rem}
+
+/* with JS: every position comes from vinyl.js (style vars), the browser animates transform, width and opacity */
+html.vy-js .vy-stage{height:var(--st-h,420px);overflow-x:clip;overflow-clip-margin:16px}
+html.vy-js .vy-shelf{position:absolute;inset:0;z-index:2}
+html.vy-js .vy-it{position:absolute;left:0;top:var(--cov-t);width:var(--w);height:var(--H);transform:translate3d(var(--x),0,0);
+  transition:transform .46s var(--vy-e),width .46s var(--vy-e)}
+html.vy-js .vy-sl{position:absolute;inset:0;outline:none}
+html.vy-js .vy-cv{position:absolute;left:0;bottom:0;width:var(--cw);height:var(--ch);transform:translate3d(var(--cx,0px),var(--cy,0px),0);z-index:2;
+  box-shadow:0 14px 26px -16px rgba(0,0,0,.5);transition:width .46s var(--vy-e),height .46s var(--vy-e),transform .46s var(--vy-e),box-shadow .46s var(--vy-e),filter .46s,opacity .3s}
+html.vy-js .vy-cv img{position:absolute;inset:0;transition:opacity .32s var(--vy-e)}
+html.vy-js .vy-cd{display:block;opacity:0}
+/* the full cover keeps its own 16:9 size, anchored left: a box that is still widening shows its left part, never a squeezed or centre-cropped title */
+html.vy-js .vy-cv img.vy-cd{right:auto;bottom:auto;width:var(--cwa);height:var(--cha);max-width:none;object-fit:fill}
+html.vy-js .vy-sq{object-fit:contain}
+html.vy-js .vy-it.is-on .vy-cd{opacity:1}
+html.vy-js .vy-it.is-on .vy-sq{opacity:0}
+html.vy-js .vy-it.is-on .vy-cv{box-shadow:0 26px 40px -22px rgba(0,0,0,.55)}
+html.vy-js .vy[data-on] .vy-it:not(.is-on) .vy-cv{filter:saturate(.88) brightness(.97)}
+html.vy-js .vy-nm{position:absolute;left:0;top:calc(var(--H) + var(--nm-gap,24px));width:var(--nmw,100%);margin:0;transform:translateX(var(--nmx,0px));
+  transition:transform .46s var(--vy-e),width .46s var(--vy-e),color .3s;white-space:normal}
+html.vy-js .vy-it.is-on .vy-nm{color:var(--vy-ink);font-weight:700}
+html.vy-js .vy-sl:focus-visible .vy-cv{outline:3px solid var(--vy-acc);outline-offset:4px}
+html.vy-js .vy-plank{position:absolute;left:var(--pl-x,-12px);width:var(--pl-w,calc(100% + 24px));top:calc(var(--cov-t) + var(--H) + 2px);height:12px;z-index:1;border-radius:3px;
+  background:linear-gradient(color-mix(in srgb,var(--vy-ink) 34%,var(--vy-bg)) 0 48%,color-mix(in srgb,var(--vy-ink) 78%,var(--vy-bg)) 48% 100%);
+  box-shadow:0 10px 18px -10px rgba(0,0,0,.6)}
+/* the record (v3.1): it lives in a box that follows the cover exactly (same width + half a record, same position), so at most
+   half of it can ever show to the right of the cover's current edge and none to the left. Opening: it slides out a little after
+   the cover starts to widen. Closing: it slides back behind the cover first (faster than the cover narrows) and fades. */
+html.vy-js .vy-dw{display:block;position:absolute;left:0;bottom:calc((var(--ch) - var(--D))/2);width:calc(var(--cw) + var(--D)/2);height:var(--D);
+  overflow:hidden;pointer-events:none;z-index:1;transform:translate3d(var(--cx,0px),var(--cy,0px),0);
+  transition:width .46s var(--vy-e),bottom .46s var(--vy-e),transform .46s var(--vy-e)}
+html.vy-js .vy-disc{display:block;pointer-events:none;position:absolute;right:0;top:0;width:var(--D);height:var(--D);border-radius:50%;opacity:0;
+  transform:translate3d(calc(var(--D)/-2),0,0);transition:transform .2s cubic-bezier(.4,0,.6,1),opacity .18s linear;
+  background:radial-gradient(circle,transparent 0 31%,rgba(255,255,255,.05) 31.5%,transparent 32.5%),repeating-radial-gradient(circle,#121212 0 1.1px,#202020 1.4px 2.3px),#151515;
+  box-shadow:0 12px 24px -14px rgba(0,0,0,.7)}
+html.vy-js .vy-disc::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 210deg,transparent 0 20deg,rgba(255,255,255,.13) 38deg,transparent 60deg 200deg,rgba(255,255,255,.09) 218deg,transparent 240deg)}
+.vy-lab{position:absolute;inset:31%;border-radius:50%;
+  background:radial-gradient(circle,#0d0d0d 0 7%,transparent 7.5%),radial-gradient(circle at 50% 22%,var(--vy-p-ink) 0 6%,transparent 6.5%),
+    color-mix(in srgb,var(--vy-p-ink) 22%,var(--vy-p-bg))}
+html.vy-js .vy-it.is-on .vy-disc{opacity:1;transform:none;transition:transform .42s var(--vy-e) .14s,opacity .12s linear .1s}
+html.vy-js .vy[data-mode="m"] .vy-it.is-on .vy-disc{transition:transform .4s var(--vy-e) .3s,opacity .15s linear .28s}   /* phones: once the cover has arrived */
+html.vy-js .vy-it.is-on .vy-lab{animation:vy-spin 7.5s linear infinite}
+html.vy-js.vy-hidden .vy-lab,html.vy-js .vy-it:not(.is-on) .vy-lab{animation-play-state:paused}
+@keyframes vy-spin{to{transform:rotate(1turn)}}
+/* preview fan: three real images rise from behind the cover, left, centre, right, 70 ms apart; back in reverse order */
+html.vy-js .vy-fans{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+html.vy-js .vy-fan{position:absolute;left:0;top:0}
+html.vy-js .vy-fan img{position:absolute;left:0;top:0;width:var(--w);height:var(--h);max-width:none;margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);box-sizing:border-box;
+  border:4px solid #FBFAF6;border-radius:5px;background:#FBFAF6;box-shadow:0 14px 26px -14px rgba(0,0,0,.45);object-fit:cover;pointer-events:none;
+  opacity:0;transform:translate3d(var(--sx),var(--sy),0) scale(.5);
+  transition:transform .28s cubic-bezier(.5,0,.75,0) var(--dout,0ms),opacity .22s linear calc(var(--dout,0ms) + 60ms)}
+html.vy-js .vy-fan.is-on img{opacity:1;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--r)) scale(1);
+  transition:transform .53s cubic-bezier(.2,.75,.25,1) var(--din,0ms),opacity .26s linear var(--din,0ms)}
+html.vy-js .vy-fan img[data-k="2"]{z-index:2}
+/* the reading entry below the shelf: the project's two names, its research question and a clear link */
+body[data-vy] .vy-info{position:relative;min-height:var(--info-h,8.5rem);margin-top:.2rem}
+body[data-vy] .vy-p{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+body[data-vy] .vy-p .h7-pb{border:0;padding:0;gap:.4rem;justify-items:center}
+body[data-vy] .vy-p :is(.h7-badge,.h7-ps){display:none}
+body[data-vy] .vy-p .orb-b01-pt{margin:0;font:700 clamp(1.3rem,2vw,1.75rem)/1.25 var(--display);color:var(--vy-ink)}
+body[data-vy] .vy-p .orb-b01-pt i{font-style:normal;font-weight:500;opacity:.8}
+body[data-vy] .vy-p .h7-pq{margin:0;font:400 clamp(1rem,1.3vw,1.15rem)/1.5 var(--sans);color:var(--vy-ink);max-width:34em}
+body[data-vy] .vy-p .h7-go{margin-top:.25rem;font:700 .98rem/1.2 var(--sans);color:var(--vy-ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+body[data-vy] .vy-p .h7-go:hover{text-decoration-thickness:2.5px}
+html.vy-js .vy[data-on] .vy-hint{display:none}
+html.vy-js .vy:not([data-on]) .vy-p{display:none}
+@media(prefers-reduced-motion:no-preference){html.vy-js .vy-p.is-on{animation:vy-in .32s var(--vy-e)}}
+@keyframes vy-in{from{opacity:0;translate:0 6px}}
+/* phones (v3.1): the row of sleeves stays put at the top; a tap opens the preview below it (the stage grows), and while nothing
+   is chosen only a one-line hint sits under the row */
+html.vy-js .vy[data-mode="m"] .vy-stage{transition:height .46s var(--vy-e)}
+html.vy-js .vy[data-mode="m"] .vy-info{min-height:0}
+html.vy-js .vy[data-mode="m"] .vy-hint{font-size:.92rem;margin-top:-.2rem}
+html.vy-js .vy[data-mode="m"] .vy-nm{font-size:.82rem}
+html:lang(en) .vy[data-mode="m"] .vy-nm{font-size:.74rem}
+
+/* ---------- click: the chosen cover shrinks, then grows to fill the screen in the project colour; the rest fades ---------- */
+html.vy-go body[data-vy] :is(header.top,.h7-copy,.vy-kick,.vy-info,.vy-foot,.vy-plank,.vy-it:not(.vy-goit)){opacity:0;transition:opacity .3s var(--vy-e)}
+html.vy-go .vy-goit .vy-nm,html.vy-go .vy-goit .vy-dw{opacity:0;transition:opacity .15s}
+html.vy-go{overflow:hidden}
+.vy-veil{position:fixed;inset:0;z-index:998;background:var(--vy-bg);opacity:0;pointer-events:none}
+.vy-fly{position:fixed;left:50%;top:50%;z-index:999;pointer-events:none;overflow:hidden;background:var(--vy-bg);will-change:transform}
+.vy-fly img{display:block;width:100%;height:100%;object-fit:contain}
+
+@media(max-width:960px){
+  body[data-vy] .h7-hgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;row-gap:1.4rem}
+  body[data-vy] .vy{margin-top:.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{transition:none}
+  html.vy-js :is(.vy-it,.vy-cv,.vy-cv img,.vy-nm,.vy-dw,.vy-disc,.vy-fan img,.vy-stage){transition:none!important}
+  html.vy-js .vy-fan img{transform:translate3d(var(--tx),var(--ty),0)}
+  html.vy-js .vy-lab{animation:none!important}
+}
+@media print{.vy-fans,.vy-dw,.vy-plank,.vy-veil,.vy-fly{display:none!important}html.vy-js .vy-stage{height:auto}html.vy-js .vy-shelf,html.vy-js .vy-it{position:static;transform:none}}
+/* layout changes from resizing or switching views are applied at once */
+.vy.vy-instant,.vy.vy-instant *{transition:none!important}
