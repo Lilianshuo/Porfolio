@@ -44,7 +44,7 @@ function geo(){
   if(innerWidth<=760)return geoM(W,n,a,g);
   var Wd=Math.min(W,800),s=Math.max(.58,Math.min(1.12,Wd/715)),off=(W-Wd)/2;
   var gap=17*s,H=170*s,cw=300*s,ch=cw*9/16,D=160*s,A=cw+D*.51,lift=16*s,top=Math.round(214*s);
-  g.mode="d";g.top=top;g.H=H;g.st=top+H+14+24+34;g.band=[top-lift-8,top+H+14+24+34];g.plank=[off-12*s,Wd+24*s];
+  g.mode="d";g.top=top;g.H=H;g.st=top+H+(doc.lang==="en"?126:88);g.band=[top-lift-8,top+H+(doc.lang==="en"?112:78)];g.plank=[off-12*s,Wd+24*s];
   var wi=(Wd-gap*(n-1))/n,wn=a<0?wi:(Wd-A-gap*(n-1))/(n-1),x=off;
   list.forEach(function(id,i){
     var on=i===a,w=a<0?wi:(on?A:wn),o={x:x,w:w,H:H,top:top};
@@ -64,7 +64,7 @@ function geo(){
 }
 function geoM(W,n,a,g){
   var gap=10,w=(W-gap*(n-1))/n,H=Math.min(w*1.02,96),cw=Math.min(W*.82,360),ch=cw*9/16,D=ch*.9;
-  var rowTop=0,names=14+12+(doc.lang==='en'?42:30),   /* English names wrap to two lines on phones */
+  var rowTop=0,names=14+12+(doc.lang==='en'?84:56),   /* English names wrap to two lines on phones */
       paneTop=rowTop+H+names,fanH=Math.round(ch*.5)+14,cardTop=paneTop+fanH,cardX=(W-(cw+D*.42))/2;
   g.mode="m";g.top=rowTop;g.H=H;g.st=a>-1?cardTop+ch+18:paneTop-6;g.band=[rowTop-8,rowTop+H+names-10];g.plank=[-6,W+12];
   list.forEach(function(id,i){

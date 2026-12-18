@@ -34,7 +34,7 @@ body[data-vy] .h7-hero{background:var(--vy-bg);overflow:visible}
 body[data-vy] .h7-hero::before{inset:0;opacity:calc(var(--vy-glow)*.9);background:radial-gradient(46rem 32rem at 70% 46%,rgba(126,152,214,.16),rgba(126,152,214,0) 70%)}
 body[data-vy] .h7-hero::after{display:none}
 body[data-vy] .h7-hgrid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:1fr auto;align-items:center;column-gap:clamp(1.5rem,4vw,4rem);row-gap:0;
-  min-height:calc(100svh - var(--hh));padding-top:clamp(.6rem,1.6vw,1.2rem);padding-bottom:0}
+  min-height:calc(100svh - var(--hh));padding-top:clamp(.6rem,1.6vw,1.2rem);padding-bottom:1.5rem}
 body[data-vy] .h8-claim{font-size:clamp(2.75rem,4.9vw,4.4rem)}
 html[lang="en"] body[data-vy] .h8-claim{font-size:clamp(2.4rem,3.9vw,3.5rem)}
 body[data-vy] :is(.h8-bg,.h8-sub){color:var(--vy-aux)}
@@ -44,16 +44,6 @@ body[data-vy] .h7-cta .btn:hover{background:var(--vy-ink);border-color:var(--vy-
 body[data-vy] .h7-cta .txtlink{color:var(--vy-aux)}
 body[data-vy] .h7-cta .txtlink:hover{color:var(--vy-ink)}
 body[data-vy] .h7-hero :is(a,button):focus-visible{outline:3px solid var(--vy-acc);outline-offset:3px}
-/* viewing as: the bottom row of the hero, plain words with an underline under the current one */
-.vy-foot{grid-column:1/-1;align-self:end;margin-top:clamp(1rem,2vw,1.6rem);border-top:1px solid var(--vy-line);padding:.85rem 0 1rem}
-body[data-vy] .vy-foot .h7-trk{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.6rem;margin:0}
-body[data-vy] .vy-foot .tracks-l{display:inline-block;margin:0;color:var(--vy-aux);font:500 .95rem/1 var(--sans);letter-spacing:0;text-transform:none}
-body[data-vy] .vy-foot .tracks{background:none;border:0;padding:0;gap:1.6rem;border-radius:0}
-body[data-vy] .vy-foot .tracks .trk{padding:.55rem 0;border-radius:0;color:var(--vy-aux);font:500 .95rem/1 var(--sans);background:none}
-body[data-vy] .vy-foot .tracks .trk[aria-pressed="true"]{color:var(--vy-ink);font-weight:700;background:none}
-body[data-vy] .vy-foot .tracks .trk:hover{color:var(--vy-ink)}
-body[data-vy] .vy-foot .tracks .trk-ind{top:auto!important;bottom:0;height:2px!important;border-radius:2px;background:var(--vy-ink)}
-
 /* ---------- shelf ---------- */
 .vy{position:relative;min-width:0;color:var(--vy-ink)}
 .vy-kick{margin:0 0 .4rem;font:700 .8rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--vy-aux)}
@@ -176,3 +166,15 @@ html.vy-go{overflow:hidden}
 @media print{.vy-fans,.vy-dw,.vy-plank,.vy-veil,.vy-fly{display:none!important}html.vy-js .vy-stage{height:auto}html.vy-js .vy-shelf,html.vy-js .vy-it{position:static;transform:none}}
 /* layout changes from resizing or switching views are applied at once */
 .vy.vy-instant,.vy.vy-instant *{transition:none!important}
+
+.vy-type{display:block;margin-top:5px;font:400 clamp(12px,1vw,14px)/1.3 var(--sans);color:var(--vy-aux);text-align:center}
+html:lang(en) .vy-nm>span[lang=en]{display:flex;justify-content:center;align-items:center;min-height:2.5em}
+@media(max-width:1150px){
+ html.vy-js .vy-nm{font-size:13px}
+ .vy-type{font-size:11px;overflow-wrap:anywhere}
+}
+html.vy-js .vy-nm{overflow-wrap:anywhere}
+html.vy-js .vy-type{word-break:normal}
+@media(max-width:350px),(min-width:761px) and (max-width:920px){
+  html.vy-js .vy-type:lang(zh-CN){font-size:11px;letter-spacing:-.03em}
+}

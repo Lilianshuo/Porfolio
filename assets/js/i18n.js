@@ -1,13 +1,13 @@
 /* Language and entry-track state shared by every page.
    - html[lang] is "zh-CN" (default) or "en"; CSS hides the other language's [lang] spans.
-   - html[data-track] is "all" (user research, default), "games" or "pm".
+   - html[data-track] stays "all" for legacy track URLs.
    - State comes from the URL (?lang=en&track=games), then localStorage (language only), then defaults;
      internal links carry it, so it survives navigation, Back/Forward and shared links.
    Everything here is progressive enhancement: without JS the page is complete in Chinese. */
 (function(){
 "use strict";
 var doc=document.documentElement;
-var TRACKS=["all","games","pm"];
+var TRACKS=["all"];
 var S={lang:"zh",track:"all",explicit:false};
 function readState(fromStorage){
   var q=new URLSearchParams(location.search),l=q.get("lang"),t=q.get("track");
@@ -50,7 +50,7 @@ function swapAttrs(scope){
     });
   });
 }
-function cvHref(track,lang){var t=track==="all"?"uxr":track;return root+"docs/cv-"+t+"-"+lang+".pdf";}
+function cvHref(track,lang){return root+(lang==="zh"?"docs/cv-zh.pdf?v=20261218":"docs/cv-uxr-en.pdf");}
 function applyCV(){
   document.querySelectorAll("a[data-cv]").forEach(function(a){
     var which=a.getAttribute("data-cv"); // "current" | "other" | "zh" | "en"
